@@ -185,7 +185,7 @@ export function DataTable<TData>({
   };
 
   return (
-    <div className={cn("flex flex-col gap-4", className)}>
+    <div className={cn("flex min-w-0 max-w-full flex-col gap-4", className)}>
       {(searchable || toolbarActions) && (
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           {searchable ? (
@@ -225,7 +225,7 @@ export function DataTable<TData>({
           </AlertDescription>
         </Alert>
       ) : (
-        <div className="w-full overflow-x-auto rounded-[var(--radius-lg)] border border-border bg-card">
+        <div className="w-full max-w-full overflow-x-auto rounded-[var(--radius-lg)] border border-border bg-card">
           <table className="w-full border-collapse text-left text-sm">
             <thead className="border-b border-border bg-surface text-xs font-medium uppercase tracking-wider text-muted-foreground">
               <tr>

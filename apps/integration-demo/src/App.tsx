@@ -220,7 +220,7 @@ export function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
+      <main className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6">
         {/* Summary Cards */}
         <div className="grid gap-4 sm:grid-cols-3">
           <Card>
@@ -247,7 +247,7 @@ export function App() {
         </div>
 
         {/* Customer Table */}
-        <Card>
+        <Card className="min-w-0">
           <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <CardTitle>Customer Directory</CardTitle>
@@ -282,7 +282,7 @@ export function App() {
               )}
             </div>
           </CardHeader>
-          <CardContent>
+          <CardContent className="min-w-0">
             <DataTable
               data={customers}
               columns={columns}

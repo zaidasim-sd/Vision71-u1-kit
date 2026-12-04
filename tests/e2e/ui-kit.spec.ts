@@ -43,14 +43,29 @@ test.describe("Vision71 UI Kit E2E", () => {
     await page.goto(DEMO_URL);
     await expect(page.getByText("Vision71 CRM")).toBeVisible();
 
-    // Add customer
+    // Create customer
     await page.getByRole("button", { name: /Add Customer/i }).click();
     await page.getByLabel(/Full Name/i).fill("Zayd Al-Kuwari");
     await page.getByLabel(/Email/i).fill("zayd@vision71.com");
     await page.getByLabel(/Company/i).fill("Vision71 Labs");
     await page.getByLabel(/Phone/i).fill("+971 50 111 2233");
     await page.getByRole("button", { name: "Create Customer" }).click();
-    await expect(page.getByText("Zayd Al-Kuwari")).toBeVisible();
+    await expect(page.getByRole("cell", { name: "Zayd Al-Kuwari", exact: true })).toBeVisible();
+    await expect(page.getByText("Added customer Zayd Al-Kuwari")).toBeVisible();
+
+    // Edit customer
+    await page.getByRole("button", { name: "Edit Zayd Al-Kuwari" }).click();
+    await page.getByLabel(/Company/i).fill("Vision71 Enterprise");
+    await page.getByRole("button", { name: "Save Changes" }).click();
+    await expect(page.getByRole("cell", { name: "Vision71 Enterprise", exact: true })).toBeVisible();
+    await expect(page.getByText("Updated customer Zayd Al-Kuwari")).toBeVisible();
+
+    // Delete customer with ConfirmationDialog
+    await page.getByRole("button", { name: "Delete Zayd Al-Kuwari" }).click();
+    await expect(page.getByRole("alertdialog")).toBeVisible();
+    await page.getByRole("button", { name: "Delete", exact: true }).click();
+    await expect(page.getByRole("cell", { name: "Zayd Al-Kuwari", exact: true })).not.toBeVisible();
+    await expect(page.getByText("Removed Zayd Al-Kuwari")).toBeVisible();
   });
 
   for (const width of [375, 390, 768, 1366, 1920]) {

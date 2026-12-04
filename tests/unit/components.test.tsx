@@ -4,7 +4,10 @@ import userEvent from "@testing-library/user-event";
 import {
   Button,
   Input,
+  Textarea,
+  FormField,
   Checkbox,
+  Switch,
   Dialog,
   DialogTrigger,
   DialogContent,
@@ -176,5 +179,45 @@ describe("@vision71/ui Unit Tests", () => {
   it("renders Toaster and triggers toast", () => {
     render(<Toaster />);
     expect(() => toast.success("Saved!")).not.toThrow();
+  });
+
+  it("handles Textarea, FormField error, and Switch toggle", async () => {
+    const user = userEvent.setup();
+    const onSwitch = vi.fn();
+    render(
+      <div>
+        <FormField label="Bio" htmlFor="bio" error="Bio is required" required>
+          <Textarea id="bio" error />
+        </FormField>
+        <Switch aria-label="Email alerts" onCheckedChange={onSwitch} />
+      </div>
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent("Bio is required");
+    const textarea = screen.getByLabelText(/Bio/i);
+    await user.type(textarea, "Frontend engineer");
+    expect(textarea).toHaveValue("Frontend engineer");
+
+    const sw = screen.getByRole("switch", { name: "Email alerts" });
+    await user.click(sw);
+    expect(onSwitch).toHaveBeenCalledWith(true);
+  });
+
+  it("closes Dialog on Escape key", async () => {
+    const user = userEvent.setup();
+    render(
+      <Dialog>
+        <DialogTrigger asChild>
+          <Button>Open Modal</Button>
+        </DialogTrigger>
+        <DialogContent>
+          <DialogTitle>Modal Title</DialogTitle>
+          <DialogDescription>Modal Body</DialogDescription>
+        </DialogContent>
+      </Dialog>
+    );
+    await user.click(screen.getByRole("button", { name: "Open Modal" }));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 });
