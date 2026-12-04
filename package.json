@@ -1,0 +1,49 @@
+{
+  "name": "vision71-ui-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vision71 Technologies reusable React component library, documentation portal, and integration demo.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:ui": "npm run build --workspace=@vision71/ui",
+    "build:docs": "npm run build --workspace=@vision71/docs",
+    "build:demo": "npm run build --workspace=@vision71/integration-demo",
+    "build": "npm run build:ui && npm run build:docs && npm run build:demo",
+    "dev:docs": "npm run dev --workspace=@vision71/docs",
+    "dev:demo": "npm run dev --workspace=@vision71/integration-demo",
+    "typecheck": "npm run typecheck --workspace=@vision71/ui && npm run typecheck --workspace=@vision71/docs && npm run typecheck --workspace=@vision71/integration-demo",
+    "lint": "eslint packages/ui/src apps/docs/src apps/integration-demo/src",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "pack:ui": "npm pack --workspace=@vision71/ui --pack-destination ./dist-tarball"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.32.0",
+    "@playwright/test": "^1.52.0",
+    "@tailwindcss/vite": "^4.2.1",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^22.16.5",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.5.2",
+    "eslint": "^9.32.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^15.15.0",
+    "jsdom": "^26.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwindcss": "^4.2.1",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.35.1",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4",
+    "vitest-axe": "^0.1.0",
+    "axe-core": "^4.10.3"
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-tarball/
+*.tgz
+.vite/
+playwright-report/
+test-results/
+coverage/
+.DS_Store
+Thumbs.db
+*.log
