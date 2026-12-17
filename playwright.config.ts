@@ -21,5 +21,11 @@ export default defineConfig({
       reuseExistingServer: true,
       timeout: 60_000,
     },
+    {
+      command: "npm run dev --workspace=@vision71/ai-review-demo -- --port 5175",
+      port: 5175,
+      reuseExistingServer: true,
+      timeout: 60_000,
+    },
   ],
 });

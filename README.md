@@ -19,6 +19,7 @@ Reusable, accessible, TypeScript-first React 19 component library for Vision71 T
 - `packages/ui` — `@vision71/ui` reusable component library
 - `apps/docs` — Interactive documentation & component showcase
 - `apps/integration-demo` — Customer Management Dashboard consuming `@vision71/ui`
+- `apps/ai-review-demo` — Vision71 AI Review Patterns (human-in-the-loop AI suggestion review)
 - `tests/` — Unit, accessibility (`axe-core`), and Playwright E2E tests
 - `scripts/verify.ps1` — Repeatable verification pipeline
 - `docs/` & `evidence/` — Architecture, testing, accessibility, and verification reports
@@ -28,6 +29,7 @@ Reusable, accessible, TypeScript-first React 19 component library for Vision71 T
 - `npm run build:ui` — Build `@vision71/ui` ESM + `.d.ts` + `styles.css`
 - `npm run dev:docs` — Start documentation portal (`http://localhost:5173`)
 - `npm run dev:demo` — Start integration demo (`http://localhost:5174`)
+- `npm run dev:ai-review` — Start AI Review Patterns demo (`http://localhost:5175`)
 - `npm run build` — Build UI package, docs, and integration demo
 - `npm test` — Run unit and `axe-core` accessibility tests
 - `npm run test:e2e` — Run Playwright E2E & responsive tests
