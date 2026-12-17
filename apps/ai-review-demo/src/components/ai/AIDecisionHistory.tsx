@@ -8,14 +8,15 @@ export interface AIDecisionHistoryProps {
 }
 
 /**
- * Interactive session-based decision history table with action filtering.
+ * Interactive session-based decision history table with separated
+ * Suggestion Origin, Decision Maker, and Decision columns.
  */
 export function AIDecisionHistory({ records }: AIDecisionHistoryProps) {
   const [filter, setFilter] = React.useState<"All" | AIUserAction>("All");
 
   const filtered = React.useMemo(() => {
     if (filter === "All") return records;
-    return records.filter((r) => r.action === filter);
+    return records.filter((r) => r.decision === filter);
   }, [records, filter]);
 
   const columns: DataTableColumn<AIDecisionRecord>[] = [
@@ -24,19 +25,25 @@ export function AIDecisionHistory({ records }: AIDecisionHistoryProps) {
     { id: "originalSuggestion", header: "AI Suggestion", accessorKey: "originalSuggestion" },
     { id: "finalValue", header: "Final Value", accessorKey: "finalValue" },
     {
-      id: "origin",
-      header: "Origin",
-      accessorKey: "origin",
+      id: "suggestionOrigin",
+      header: "Suggestion Origin",
+      accessorKey: "suggestionOrigin",
       cell: (row) => (
-        <Badge variant={row.origin === "AI" ? "info" : "secondary"}>
-          {row.origin}
+        <Badge variant={row.suggestionOrigin === "AI" ? "info" : "secondary"}>
+          {row.suggestionOrigin}
         </Badge>
       ),
     },
     {
-      id: "status",
-      header: "Final Status",
-      accessorKey: "status",
+      id: "decisionMaker",
+      header: "Decision Maker",
+      accessorKey: "decisionMaker",
+      cell: (row) => <Badge variant="outline">{row.decisionMaker}</Badge>,
+    },
+    {
+      id: "decision",
+      header: "Decision",
+      accessorKey: "decision",
       sortable: true,
       cell: (row) => <AIStatusBadge status={row.status} />,
     },

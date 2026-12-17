@@ -14,8 +14,9 @@ export interface AIDecisionRecord {
   subject: string;
   originalSuggestion: string;
   finalValue: string;
-  action: AIUserAction;
+  suggestionOrigin: "AI" | "Human";
+  decisionMaker: "Human";
+  decision: AIUserAction;
   timestamp: string;
-  origin: "AI" | "Human";
   status: AIReviewStatus;
 }

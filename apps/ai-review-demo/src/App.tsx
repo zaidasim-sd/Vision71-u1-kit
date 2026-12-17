@@ -68,9 +68,10 @@ const INITIAL_HISTORY: AIDecisionRecord[] = [
     subject: "Ahmed Khan",
     originalSuggestion: "Potential Buyer",
     finalValue: "Potential Buyer",
-    action: "Accepted",
+    suggestionOrigin: "AI",
+    decisionMaker: "Human",
+    decision: "Accepted",
     timestamp: "2026-12-17 09:42",
-    origin: "AI",
     status: "Accepted",
   },
   {
@@ -79,9 +80,10 @@ const INITIAL_HISTORY: AIDecisionRecord[] = [
     subject: "Sara Ahmed",
     originalSuggestion: "High Priority",
     finalValue: "Medium Priority",
-    action: "Edited",
+    suggestionOrigin: "AI",
+    decisionMaker: "Human",
+    decision: "Edited",
     timestamp: "2026-12-17 10:05",
-    origin: "Human",
     status: "Edited",
   },
   {
@@ -90,9 +92,10 @@ const INITIAL_HISTORY: AIDecisionRecord[] = [
     subject: "Bilal Raza",
     originalSuggestion: "Supplier",
     finalValue: "Not applied",
-    action: "Rejected",
+    suggestionOrigin: "AI",
+    decisionMaker: "Human",
+    decision: "Rejected",
     timestamp: "2026-12-17 10:18",
-    origin: "Human",
     status: "Rejected",
   },
   {
@@ -101,9 +104,10 @@ const INITIAL_HISTORY: AIDecisionRecord[] = [
     subject: "Fatima Noor",
     originalSuggestion: "Manufacturing",
     finalValue: "Manufacturing",
-    action: "Accepted",
+    suggestionOrigin: "AI",
+    decisionMaker: "Human",
+    decision: "Accepted",
     timestamp: "2026-12-17 10:30",
-    origin: "AI",
     status: "Accepted",
   },
 ];
@@ -117,6 +121,12 @@ const CATEGORY_LIST = [
   "Logistics",
   "Other",
 ];
+
+const REVIEW_TOAST_ID = "ai-review-action-toast";
+
+function notify(type: "success" | "error" | "info", message: string) {
+  toast[type](message, { id: REVIEW_TOAST_ID, duration: 3000 });
+}
 
 function nowTimestamp() {
   return new Date().toISOString().slice(0, 16).replace("T", " ");
@@ -249,9 +259,9 @@ export function App() {
 
               <Alert variant="info">
                 <Sparkles className="size-4" aria-hidden="true" />
-                <AlertTitle>Demonstration Statistics (Synthetic Data)</AlertTitle>
+                <AlertTitle>Synthetic Demonstration Metrics</AlertTitle>
                 <AlertDescription>
-                  The metrics below are synthetic demonstration values. No production AI APIs or databases are connected.
+                  These figures (72 Accepted + 31 Edited + 15 Rejected + 10 Awaiting Review = 128 Total) are synthetic demonstration data—not actual Lead71 production usage statistics.
                 </AlertDescription>
               </Alert>
 
@@ -372,7 +382,7 @@ export function App() {
                     error={contactError}
                     onRetry={() => {
                       setContactError(false);
-                      toast.info("AI classification restored.");
+                      notify("info", "AI classification restored.");
                     }}
                     onCancelLoading={() => setContactLoading(false)}
                     onManualEntry={() => {
@@ -393,11 +403,12 @@ export function App() {
                                 subject: "Ahmed Khan",
                                 originalSuggestion: "Potential Buyer / Industrial Equipment / High",
                                 finalValue: `${contactCategory} / ${contactIndustry} / ${contactPriority}`,
-                                action: "Edited",
-                                origin: "Human",
+                                suggestionOrigin: "AI",
+                                decisionMaker: "Human",
+                                decision: "Edited",
                                 status: "Edited",
                               });
-                              toast.success("Classification updated and saved as Human Edited.");
+                              notify("success", "Classification updated and saved as Human Edited.");
                             }}
                           >
                             Save Edited Classification
@@ -415,11 +426,12 @@ export function App() {
                               subject: "Ahmed Khan",
                               originalSuggestion: "Potential Buyer",
                               finalValue: contactCategory,
-                              action: "Accepted",
-                              origin: "AI",
+                              suggestionOrigin: "AI",
+                              decisionMaker: "Human",
+                              decision: "Accepted",
                               status: "Accepted",
                             });
-                            toast.success("Classification reviewed and accepted.");
+                            notify("success", "Classification reviewed and accepted.");
                           }}
                           onEdit={() => setContactEditing(true)}
                           onReject={() => {
@@ -429,11 +441,12 @@ export function App() {
                               subject: "Ahmed Khan",
                               originalSuggestion: "Potential Buyer",
                               finalValue: "Not applied",
-                              action: "Rejected",
-                              origin: "Human",
+                              suggestionOrigin: "AI",
+                              decisionMaker: "Human",
+                              decision: "Rejected",
                               status: "Rejected",
                             });
-                            toast.error("AI classification rejected and not applied.");
+                            notify("error", "AI classification rejected and not applied.");
                           }}
                         />
                       ) : null
@@ -536,11 +549,12 @@ export function App() {
                             subject: "Sara Ahmed",
                             originalSuggestion: "Following up after FoodAg Pakistan",
                             finalValue: draftSubject,
-                            action: "Edited",
-                            origin: "Human",
+                            suggestionOrigin: "AI",
+                            decisionMaker: "Human",
+                            decision: "Edited",
                             status: "Edited",
                           });
-                          toast.success("Draft saved as Human Edited.");
+                          notify("success", "Draft saved as Human Edited.");
                         }}
                       >
                         Save Edited Draft
@@ -561,11 +575,12 @@ export function App() {
                           subject: "Sara Ahmed",
                           originalSuggestion: "Following up after FoodAg Pakistan",
                           finalValue: draftSubject,
-                          action: "Accepted",
-                          origin: "AI",
+                          suggestionOrigin: "AI",
+                          decisionMaker: "Human",
+                          decision: "Accepted",
                           status: "Accepted",
                         });
-                        toast.success("Draft marked as Human Approved (not sent).");
+                        notify("success", "Draft marked as Human Approved (not sent).");
                       }}
                       onEdit={() => setDraftEditing(true)}
                       onReject={() => {
@@ -575,11 +590,12 @@ export function App() {
                           subject: "Sara Ahmed",
                           originalSuggestion: "Following up after FoodAg Pakistan",
                           finalValue: "Not applied",
-                          action: "Rejected",
-                          origin: "Human",
+                          suggestionOrigin: "AI",
+                          decisionMaker: "Human",
+                          decision: "Rejected",
                           status: "Rejected",
                         });
-                        toast.error("Draft rejected.");
+                        notify("error", "Draft rejected.");
                       }}
                     />
                   ) : (
@@ -656,11 +672,12 @@ export function App() {
                             subject: "Industrial Pump Manufacturing",
                             originalSuggestion: "Manufacturing / Industrial Machinery",
                             finalValue: `${catValue} / ${catSubValue}`,
-                            action: "Edited",
-                            origin: "Human",
+                            suggestionOrigin: "AI",
+                            decisionMaker: "Human",
+                            decision: "Edited",
                             status: "Edited",
                           });
-                          toast.success("Category updated.");
+                          notify("success", "Category updated.");
                         }}
                       >
                         Save Category
@@ -678,11 +695,12 @@ export function App() {
                           subject: "Industrial Pump Manufacturing",
                           originalSuggestion: "Manufacturing",
                           finalValue: catValue,
-                          action: "Accepted",
-                          origin: "AI",
+                          suggestionOrigin: "AI",
+                          decisionMaker: "Human",
+                          decision: "Accepted",
                           status: "Accepted",
                         });
-                        toast.success("Category accepted.");
+                        notify("success", "Category accepted.");
                       }}
                       onEdit={() => setCatEditing(true)}
                       onReject={() => {
@@ -692,11 +710,12 @@ export function App() {
                           subject: "Industrial Pump Manufacturing",
                           originalSuggestion: "Manufacturing",
                           finalValue: "Not applied",
-                          action: "Rejected",
-                          origin: "Human",
+                          suggestionOrigin: "AI",
+                          decisionMaker: "Human",
+                          decision: "Rejected",
                           status: "Rejected",
                         });
-                        toast.error("Category rejected.");
+                        notify("error", "Category rejected.");
                       }}
                     />
                   ) : (
@@ -793,8 +812,8 @@ export function App() {
                   </CardHeader>
                   <CardContent>
                     <AIUnavailableState
-                      onManualEntry={() => toast.info("Switched to manual entry")}
-                      onRetry={() => toast.info("Retrying AI service")}
+                      onManualEntry={() => notify("info", "Switched to manual entry")}
+                      onRetry={() => notify("info", "Retrying AI service")}
                     />
                   </CardContent>
                 </Card>
@@ -806,8 +825,8 @@ export function App() {
                   </CardHeader>
                   <CardContent>
                     <AISlowResponseState
-                      onManualEntry={() => toast.info("Continuing manually")}
-                      onCancel={() => toast.info("Cancelled")}
+                      onManualEntry={() => notify("info", "Continuing manually")}
+                      onCancel={() => notify("info", "Cancelled")}
                     />
                   </CardContent>
                 </Card>

@@ -1,7 +1,12 @@
 # Vision71 AI-Assisted Interface Pattern Guidelines
 
 ## Purpose
-Establish consistent, human-in-the-loop UI patterns for Vision71 products (starting with Lead71 classification) where an AI system proposes a suggestion and a human reviews and decides.
+Establish consistent, human-in-the-loop UI patterns for Vision71 products where an AI system proposes a suggestion and a human reviews and decides.
+
+## Production AI Context (Vision71)
+- **Lead71 Classification** is the known Vision71 product currently using a production AI API key for classification.
+- **Lead71 OCR** uses Google Vision API (optical character recognition) and is **not** a generative AI or AI classification feature, nor does it use the production AI API key.
+- **Other Vision71 products** do not currently use production AI API keys. These patterns are designed as reusable frontend components for future integration.
 
 ## Core Principle
 **AI proposes. Human reviews. Human decides.**

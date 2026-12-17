@@ -95,9 +95,10 @@ describe("AI Review Components", () => {
             subject: "Ahmed Khan",
             originalSuggestion: "Potential Buyer",
             finalValue: "Potential Buyer",
-            action: "Accepted",
+            suggestionOrigin: "AI",
+            decisionMaker: "Human",
+            decision: "Accepted",
             timestamp: "2026-12-17 09:42",
-            origin: "AI",
             status: "Accepted",
           },
           {
@@ -106,9 +107,10 @@ describe("AI Review Components", () => {
             subject: "Bilal Raza",
             originalSuggestion: "Supplier",
             finalValue: "Not applied",
-            action: "Rejected",
+            suggestionOrigin: "AI",
+            decisionMaker: "Human",
+            decision: "Rejected",
             timestamp: "2026-12-17 10:18",
-            origin: "Human",
             status: "Rejected",
           },
         ]}
@@ -117,6 +119,8 @@ describe("AI Review Components", () => {
 
     await user.click(screen.getByRole("button", { name: "Rejected" }));
     expect(screen.getByText("Bilal Raza")).toBeInTheDocument();
+    expect(screen.getByText("AI")).toBeInTheDocument();
+    expect(screen.getByText("Human")).toBeInTheDocument();
     expect(screen.queryByText("Ahmed Khan")).not.toBeInTheDocument();
   });
 
