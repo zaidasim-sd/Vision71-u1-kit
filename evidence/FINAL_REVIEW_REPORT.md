@@ -30,7 +30,7 @@
 - **Details:** `evidence/05_dependency_upgrade_and_npm_audit.md`
 
 ## 6. Security Audit
-- `npm audit` reduced from 4 vulnerabilities (2 critical, 1 moderate, 1 high) to **0 critical, 0 moderate, 2 high** (`parse5` via dev-only `jsdom`). `@vision71/ui` runtime has **0 vulnerabilities**.
+- `npm audit` reduced from 4 vulnerabilities (2 critical, 1 moderate, 1 high) to **0 vulnerabilities** after upgrading `zod` (`^4.3.6`), `vitest` (`^4.1.2`), and `jsdom` (`^29.1.1`).
 - **Raw Output:** `evidence/05_npm_audit.json`
 
 ## 7. Final Verification
