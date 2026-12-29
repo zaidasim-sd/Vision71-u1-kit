@@ -59,6 +59,7 @@ type NavSection =
   | "notifications"
   | "accessibility"
   | "integration"
+  | "component-mapping"
   | "changelog";
 
 const NAV_ITEMS: { id: NavSection; label: string }[] = [
@@ -73,7 +74,8 @@ const NAV_ITEMS: { id: NavSection; label: string }[] = [
   { id: "notifications", label: "9. Notifications" },
   { id: "accessibility", label: "10. Accessibility" },
   { id: "integration", label: "11. Integration" },
-  { id: "changelog", label: "12. Changelog" },
+  { id: "component-mapping", label: "12. Project Component Mapping" },
+  { id: "changelog", label: "13. Changelog" },
 ];
 
 interface SampleRecord {
@@ -710,6 +712,59 @@ export function App() {
                 See <code>apps/integration-demo</code> for a complete Customer Management Dashboard
                 consuming the packed <code>@vision71/ui</code> tarball.
               </p>
+            </section>
+          )}
+
+          {active === "component-mapping" && (
+            <section className="space-y-4">
+              <h1 className="text-2xl font-bold tracking-tight">Existing Project Component Mapping</h1>
+              <p className="text-muted-foreground">
+                Mapping of repeated frontend patterns across Vision71 projects to <code>@vision71/ui</code> exports.
+              </p>
+              <div className="overflow-x-auto rounded-[var(--radius-lg)] border border-border bg-card">
+                <table className="w-full border-collapse text-left text-sm">
+                  <thead className="border-b border-border bg-surface text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                    <tr>
+                      <th className="px-4 py-3">Project</th>
+                      <th className="px-4 py-3">Existing Repeated Pattern</th>
+                      <th className="px-4 py-3">UI Kit Replacement</th>
+                      <th className="px-4 py-3">Reuse Benefit</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border">
+                    <tr>
+                      <td className="px-4 py-3 font-medium">EZOrder</td>
+                      <td className="px-4 py-3">Button variants, form inputs, modal confirmations</td>
+                      <td className="px-4 py-3 font-mono text-xs">Button, Input, Label, FormField, Dialog, ConfirmationDialog</td>
+                      <td className="px-4 py-3">Consistent sizing/states and accessible modal focus management</td>
+                    </tr>
+                    <tr>
+                      <td className="px-4 py-3 font-medium">Lead71</td>
+                      <td className="px-4 py-3">Lead tables, dropdowns, badges, AI review</td>
+                      <td className="px-4 py-3 font-mono text-xs">DataTable, Pagination, Select, Badge, AISuggestionCard</td>
+                      <td className="px-4 py-3">Eliminates custom table sorting/pagination and standardizes AI review</td>
+                    </tr>
+                    <tr>
+                      <td className="px-4 py-3 font-medium">Atlanta</td>
+                      <td className="px-4 py-3">Non-italic typography, cards, alerts, toasts</td>
+                      <td className="px-4 py-3 font-mono text-xs">Card, Alert, Toaster, toast</td>
+                      <td className="px-4 py-3">Unified design tokens and non-italic enterprise typography</td>
+                    </tr>
+                    <tr>
+                      <td className="px-4 py-3 font-medium">NOVA</td>
+                      <td className="px-4 py-3">Selection controls, switches, tooltips, skeletons</td>
+                      <td className="px-4 py-3 font-mono text-xs">Select, Checkbox, RadioGroup, Switch, Tooltip, Skeleton</td>
+                      <td className="px-4 py-3">Keyboard-accessible Radix primitives and consistent loading states</td>
+                    </tr>
+                    <tr>
+                      <td className="px-4 py-3 font-medium">All Projects (Gap)</td>
+                      <td className="px-4 py-3">Calendar &amp; date-picker interfaces</td>
+                      <td className="px-4 py-3 text-amber-700 dark:text-amber-300">Not yet in @vision71/ui v1.0.0</td>
+                      <td className="px-4 py-3">Planned for future release</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </section>
           )}
 

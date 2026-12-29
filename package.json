@@ -4,8 +4,10 @@
   "private": true,
   "description": "Vision71 Technologies reusable React component library, documentation portal, and integration demo.",
   "workspaces": [
-    "packages/*",
-    "apps/*"
+    "packages/ui",
+    "apps/docs",
+    "apps/integration-demo",
+    "apps/ai-review-demo"
   ],
   "scripts": {
     "build:ui": "npm run build --workspace=@vision71/ui",
@@ -45,7 +47,7 @@
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.35.1",
     "vite": "^6.3.5",
-    "vitest": "^3.1.4",
+    "vitest": "^4.1.2",
     "vitest-axe": "^0.1.0"
   },
   "dependencies": {

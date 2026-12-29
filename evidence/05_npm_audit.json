@@ -1,0 +1,76 @@
+﻿{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "jsdom": {
+      "name": "jsdom",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "parse5"
+      ],
+      "effects": [],
+      "range": "20.0.0 - 27.0.0",
+      "nodes": [
+        "node_modules/jsdom"
+      ],
+      "fixAvailable": {
+        "name": "jsdom",
+        "version": "29.1.1",
+        "isSemVerMajor": true
+      }
+    },
+    "parse5": {
+      "name": "parse5",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1253787,
+          "name": "parse5",
+          "dependency": "parse5",
+          "title": "parse5: denial of service through incorrect low-surrogate pairing",
+          "url": "https://github.com/advisories/GHSA-wp8c-jm64-5g84",
+          "severity": "high",
+          "cwe": [
+            "CWE-248"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=7.0.0 <8.1.1"
+        }
+      ],
+      "effects": [
+        "jsdom"
+      ],
+      "range": "7.0.0 - 8.1.0",
+      "nodes": [
+        "node_modules/parse5"
+      ],
+      "fixAvailable": {
+        "name": "jsdom",
+        "version": "29.1.1",
+        "isSemVerMajor": true
+      }
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 2,
+      "critical": 0,
+      "total": 2
+    },
+    "dependencies": {
+      "prod": 73,
+      "dev": 344,
+      "optional": 82,
+      "peer": 20,
+      "peerOptional": 0,
+      "total": 421
+    }
+  }
+}
